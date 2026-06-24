@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Cleaning Mastery · Tracker BookingKoala</title>
+<style>
+  :root{
+    --bk-blue:#29ABE2;
+    --bk-blue-dark:#1583B5;
+    --bk-yellow:#FFC72C;
+    --bk-white:#FFFFFF;
+    --ink:#1B2733;
+    --paper:#F4FAFD;
+    --line:#D9ECF6;
+    --green:#1E8E5A;
+    --green-bg:#E4F6EC;
+    --red:#D6453D;
+    --red-bg:#FCE7E5;
+    --amber:#B5860B;
+    --amber-bg:#FFF3D6;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--paper);}
+  .app{
+    background:var(--paper);
+    border-radius:18px;
+    padding:0;
+    color:var(--ink);
+    overflow:hidden;
+    border:1px solid var(--line);
+    max-width:1400px;
+    margin:0 auto;
+  }
+  .header{
+    background:linear-gradient(135deg, var(--bk-blue-dark), var(--bk-blue) 70%);
+    padding:22px 28px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:20px;
+    flex-wrap:wrap;
+  }
+  .brand{
+    display:flex;
+    align-items:center;
+    gap:14px;
+  }
+  .brand-mark{
+    width:46px;height:46px;border-radius:10px;
+    background:#15191E;
+    display:flex;align-items:center;justify-content:center;
+    flex-shrink:0;
+  }
+  .brand-mark svg{width:26px;height:26px;}
+  .brand-text h1{
+    margin:0;
+    font-size:18px;
+    color:#fff;
+    letter-spacing:.3px;
+    font-weight:700;
+  }
+  .brand-text p{
+    margin:2px 0 0;
+    color:rgba(255,255,255,.85);
+    font-size:12.5px;
+    font-weight:500;
+  }
+  .badge-pill{
+    background:var(--bk-yellow);
+    color:#3a2c00;
+    font-weight:700;
+    font-size:12px;
+    padding:6px 14px;
+    border-radius:999px;
+    white-space:nowrap;
+  }
+  .toolbar{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    padding:16px 28px;
+    background:var(--bk-white);
+    border-bottom:1px solid var(--line);
+    flex-wrap:wrap;
+  }
+  .legend{
+    display:flex;
+    gap:14px;
+    flex-wrap:wrap;
+    font-size:12.5px;
+    color:#4a5b68;
+  }
+  .legend span{display:flex;align-items:center;gap:6px;}
+  .dot{width:9px;height:9px;border-radius:50%;display:inline-block;}
+  .dot.green{background:var(--green);}
+  .dot.amber{background:var(--amber);}
+  .dot.red{background:var(--red);}
+  .btn{
+    border:none;
+    border-radius:10px;
+    padding:10px 18px;
+    font-weight:700;
+    font-size:13px;
+    cursor:pointer;
+    transition:transform .12s ease, box-shadow .12s ease;
+  }
+  .btn:hover{transform:translateY(-1px);}
+  .btn-primary{
+    background:var(--bk-yellow);
+    color:#3a2c00;
+    box-shadow:0 2px 0 #d9a300;
+  }
+  .btn-ghost{
+    background:transparent;
+    color:var(--bk-blue-dark);
+    border:1.5px solid var(--bk-blue);
+  }
+  .table-wrap{
+    overflow-x:auto;
+    padding:0 0 8px;
+  }
+  table{
+    width:100%;
+    border-collapse:collapse;
+    min-width:1180px;
+  }
+  thead th{
+    background:var(--bk-blue-dark);
+    color:#fff;
+    text-align:left;
+    font-size:12px;
+    text-transform:uppercase;
+    letter-spacing:.5px;
+    padding:12px 14px;
+    position:sticky;
+    top:0;
+    white-space:nowrap;
+  }
+  tbody tr{
+    border-bottom:1px solid var(--line);
+    background:var(--bk-white);
+  }
+  tbody tr:nth-child(even){background:#FAFDFF;}
+  tbody td{
+    padding:10px 12px;
+    vertical-align:middle;
+  }
+  .client-cell{
+    min-width:160px;
+  }
+  .client-name{
+    font-weight:700;
+    font-size:13.5px;
+    border:none;
+    background:transparent;
+    width:100%;
+    color:var(--ink);
+    padding:4px 2px;
+    border-bottom:1.5px dashed transparent;
+  }
+  .client-name:focus{
+    outline:none;
+    border-bottom:1.5px dashed var(--bk-blue);
+  }
+  select.status{
+    border:none;
+    border-radius:8px;
+    padding:7px 26px 7px 10px;
+    font-weight:700;
+    font-size:12.5px;
+    cursor:pointer;
+    appearance:none;
+    background-repeat:no-repeat;
+    background-position:right 8px center;
+    background-size:10px;
+    min-width:130px;
+  }
+  select.status.green{background-color:var(--green-bg);color:var(--green);}
+  select.status.amber{background-color:var(--amber-bg);color:var(--amber);}
+  select.status.red{background-color:var(--red-bg);color:var(--red);}
+  .pw-cell, .link-cell{min-width:170px;}
+  .pw-wrap{display:flex;align-items:center;gap:6px;}
+  .pw-input, .link-input{
+    border:1.5px solid var(--line);
+    border-radius:8px;
+    padding:6px 8px;
+    font-size:12.5px;
+    width:120px;
+    background:#fff;
+  }
+  .link-input{width:150px;}
+  .pw-input:focus, .link-input:focus, .client-name:focus{outline:none;border-color:var(--bk-blue);}
+  .icon-btn{
+    border:none;background:var(--paper);border-radius:7px;
+    width:28px;height:28px;display:flex;align-items:center;justify-content:center;
+    cursor:pointer;color:var(--bk-blue-dark);flex-shrink:0;
+  }
+  .icon-btn:hover{background:var(--line);}
+  .del-btn{color:var(--red);}
+  .empty{
+    text-align:center;
+    padding:50px 20px;
+    color:#7a8a96;
+    font-size:13.5px;
+  }
+  .footer-note{
+    padding:12px 28px 18px;
+    font-size:11.5px;
+    color:#8395a1;
+    background:var(--bk-white);
+  }
+  .toast{
+    position:fixed;
+    bottom:18px;right:18px;
+    background:var(--ink);color:#fff;
+    padding:9px 16px;border-radius:9px;font-size:12.5px;
+    opacity:0;transition:opacity .25s ease;
+    pointer-events:none;
+    z-index:50;
+  }
+  .toast.show{opacity:1;}
+  .loading{padding:40px;text-align:center;color:#7a8a96;font-size:13px;}
+  .notes-section{
+    padding:18px 28px 6px;
+    background:var(--bk-white);
+  }
+  .notes-label{
+    font-size:12px;
+    text-transform:uppercase;
+    letter-spacing:.5px;
+    font-weight:700;
+    color:var(--bk-blue-dark);
+    margin-bottom:8px;
+  }
+  .notes-textarea{
+    width:100%;
+    min-height:160px;
+    resize:vertical;
+    border:1.5px solid var(--line);
+    border-radius:12px;
+    padding:14px 16px;
+    font-size:13.5px;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background:var(--paper);
+    color:var(--ink);
+  }
+  .notes-textarea:focus{outline:none;border-color:var(--bk-blue);}
+  .login-overlay{
+    position:fixed;
+    inset:0;
+    background:linear-gradient(135deg, var(--bk-blue-dark), var(--bk-blue) 65%, var(--bk-yellow));
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    z-index:1000;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  }
+  .login-card{
+    background:#fff;
+    border-radius:18px;
+    padding:36px 34px 30px;
+    width:320px;
+    text-align:center;
+    box-shadow:0 20px 50px rgba(0,0,0,.25);
+  }
+  .login-mark{
+    width:54px;height:54px;border-radius:12px;
+    background:#15191E;
+    display:flex;align-items:center;justify-content:center;
+    margin:0 auto 14px;
+  }
+  .login-mark svg{width:30px;height:30px;}
+  .login-card h2{
+    margin:0 0 4px;
+    font-size:16px;
+    color:var(--ink);
+    letter-spacing:.3px;
+  }
+  .login-card p{
+    margin:0 0 20px;
+    font-size:12px;
+    color:#8395a1;
+  }
+  .login-input{
+    width:100%;
+    border:1.5px solid var(--line);
+    border-radius:10px;
+    padding:11px 12px;
+    font-size:14px;
+    margin-bottom:12px;
+    text-align:center;
+  }
+  .login-input:focus{outline:none;border-color:var(--bk-blue);}
+  .login-btn{
+    width:100%;
+    background:var(--bk-yellow);
+    color:#3a2c00;
+    border:none;
+    border-radius:10px;
+    padding:11px;
+    font-weight:700;
+    font-size:13.5px;
+    cursor:pointer;
+    box-shadow:0 2px 0 #d9a300;
+  }
+  .login-btn:hover{transform:translateY(-1px);}
+  .login-error{
+    color:var(--red);
+    font-size:12px;
+    height:16px;
+    margin-bottom:6px;
+  }
+</style>
+</head>
+<body>
+
+<div class="login-overlay" id="loginOverlay">
+  <div class="login-card">
+    <div class="login-mark">
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="10.5" y="2" width="3" height="3" fill="#FFC72C"/>
+        <path d="M12 6 L17 11 L12 16 L9 13 L7 15 L12 20 L20 11 Z" fill="#FFC72C"/>
+      </svg>
+    </div>
+    <h2>CLEANING MASTERY</h2>
+    <p>Tracker BookingKoala &middot; acceso restringido</p>
+    <div class="login-error" id="loginError"></div>
+    <input type="password" class="login-input" id="loginInput" placeholder="Contraseña" autocomplete="off" />
+    <button class="login-btn" id="loginBtn">Entrar</button>
+  </div>
+</div>
+
+<div id="appWrap" style="display:none;">
+<div class="app" id="app">
+  <div class="header">
+    <div class="brand">
+      <div class="brand-mark">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="10.5" y="2" width="3" height="3" fill="#FFC72C"/>
+          <path d="M12 6 L17 11 L12 16 L9 13 L7 15 L12 20 L20 11 Z" fill="#FFC72C"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <h1>CLEANING MASTERY</h1>
+        <p>Tracker BookingKoala &middot; por Criss Cisneros</p>
+      </div>
+    </div>
+    <div class="badge-pill" id="countPill">0 clientes</div>
+  </div>
+
+  <div class="toolbar">
+    <div class="legend">
+      <span><i class="dot green"></i>Entregado / Activa</span>
+      <span><i class="dot amber"></i>Pendiente / Falta info</span>
+      <span><i class="dot red"></i>No encontrada</span>
+    </div>
+    <div style="display:flex;gap:10px;">
+      <button class="btn btn-ghost" id="exportBtn">Exportar CSV</button>
+      <button class="btn btn-primary" id="addBtn">+ Nuevo cliente</button>
+    </div>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Cliente</th>
+          <th>Logo</th>
+          <th>Info de pagina</th>
+          <th>Lista de precios</th>
+          <th>Zipcodes</th>
+          <th>Fotografias</th>
+          <th>Pagina status</th>
+          <th>Correo de login</th>
+          <th>Contraseña</th>
+          <th>Link agendador</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody id="rows">
+      </tbody>
+    </table>
+  </div>
+  <div id="emptyState" class="empty" style="display:none;">Todavia no hay clientes. Da clic en "+ Nuevo cliente" para empezar.</div>
+
+  <div class="notes-section">
+    <div class="notes-label">Notas</div>
+    <textarea id="notesArea" class="notes-textarea" placeholder="Deja aqui comentarios, pendientes o cualquier observacion para el equipo..."></textarea>
+  </div>
+
+  <div class="footer-note">Los datos se guardan automáticamente en el servidor y son compartidos con todo el equipo Cleaning Mastery.</div>
+</div>
+</div>
+
+<div class="toast" id="toast">Guardado</div>
+
+<script>
+(function(){
+  const SITE_PASSWORD = 'M4stery$2020';
+  const overlay = document.getElementById('loginOverlay');
+  const appWrap = document.getElementById('appWrap');
+  const loginInput = document.getElementById('loginInput');
+  const loginBtn = document.getElementById('loginBtn');
+  const loginError = document.getElementById('loginError');
+
+  function tryLogin(){
+    if(loginInput.value === SITE_PASSWORD){
+      overlay.style.display = 'none';
+      appWrap.style.display = 'block';
+      if(window.__loadTracker) window.__loadTracker();
+    }else{
+      loginError.textContent = 'Contraseña incorrecta';
+      loginInput.value = '';
+      loginInput.focus();
+    }
+  }
+  loginBtn.addEventListener('click', tryLogin);
+  loginInput.addEventListener('keydown', e=>{ if(e.key === 'Enter') tryLogin(); });
+  loginInput.focus();
+})();
+
+(function(){
+  // Backend real en Netlify (Netlify Blobs) -- ya no usa window.storage.
+  const API_URL = '/.netlify/functions/data';
+
+  const reqOptions = ['Entregado','Pendiente','Falta informacion'];
+  const statusOptions = ['Pagina Activa','No se encontro','En proceso'];
+
+  function colorClass(val){
+    if(val === 'Entregado' || val === 'Pagina Activa') return 'green';
+    if(val === 'Pendiente' || val === 'Falta informacion' || val === 'En proceso') return 'amber';
+    if(val === 'No se encontro') return 'red';
+    return 'amber';
+  }
+
+  function genPassword(){
+    const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789!@#$';
+    let out = 'CM-';
+    for(let i=0;i<8;i++) out += chars[Math.floor(Math.random()*chars.length)];
+    return out;
+  }
+
+  async function apiGet(key){
+    const res = await fetch(`${API_URL}?key=${key}`);
+    if(!res.ok) throw new Error('GET ' + key + ' fallo: ' + res.status);
+    const data = await res.json();
+    return data.value;
+  }
+
+  async function apiSet(key, value){
+    const res = await fetch(`${API_URL}?key=${key}`, {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({ value })
+    });
+    if(!res.ok) throw new Error('POST ' + key + ' fallo: ' + res.status);
+    return res.json();
+  }
+
+  let clients = [];
+
+  async function load(){
+    document.getElementById('rows').innerHTML = '<tr><td colspan="10" class="loading">Cargando datos del equipo...</td></tr>';
+    try{
+      const value = await apiGet('clients');
+      clients = value ? JSON.parse(value) : [];
+    }catch(e){
+      clients = [];
+      console.error('Error cargando clientes', e);
+      showToast('No se pudo cargar (revisa conexion)');
+    }
+    try{
+      const notesValue = await apiGet('notes');
+      document.getElementById('notesArea').value = notesValue || '';
+    }catch(e){
+      document.getElementById('notesArea').value = '';
+    }
+    render();
+    setupNotes();
+  }
+
+  async function save(){
+    try{
+      await apiSet('clients', JSON.stringify(clients));
+      showToast('Guardado');
+    }catch(e){
+      console.error('Error guardando clientes', e);
+      showToast('Error al guardar');
+    }
+  }
+
+  let notesTimer;
+  function setupNotes(){
+    const area = document.getElementById('notesArea');
+    if(area.dataset.bound) return;
+    area.dataset.bound = '1';
+    area.addEventListener('input', ()=>{
+      clearTimeout(notesTimer);
+      notesTimer = setTimeout(saveNotes, 600);
+    });
+    area.addEventListener('blur', saveNotes);
+  }
+
+  async function saveNotes(){
+    try{
+      await apiSet('notes', document.getElementById('notesArea').value);
+      showToast('Notas guardadas');
+    }catch(e){
+      showToast('Error al guardar notas');
+    }
+  }
+
+  let toastTimer;
+  function showToast(msg){
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(()=>t.classList.remove('show'), 1800);
+  }
+
+  function newClient(){
+    return {
+      id: 'c'+Date.now()+Math.floor(Math.random()*1000),
+      name: 'Nuevo cliente',
+      logo: 'Pendiente',
+      infoPagina: 'Pendiente',
+      listaPrecios: 'Pendiente',
+      zipcodes: 'Pendiente',
+      fotografias: 'Pendiente',
+      pageStatus: 'En proceso',
+      email: '',
+      password: genPassword(),
+      link: ''
+    };
+  }
+
+  function selectHTML(id, field, value, options){
+    const opts = options.map(o=>`<option value="${o}" ${o===value?'selected':''}>${o}</option>`).join('');
+    return `<select class="status ${colorClass(value)}" data-id="${id}" data-field="${field}">${opts}</select>`;
+  }
+
+  function render(){
+    const rowsEl = document.getElementById('rows');
+    const emptyEl = document.getElementById('emptyState');
+    document.getElementById('countPill').textContent = clients.length + (clients.length===1?' cliente':' clientes');
+
+    if(clients.length === 0){
+      rowsEl.innerHTML = '';
+      emptyEl.style.display = 'block';
+      return;
+    }
+    emptyEl.style.display = 'none';
+
+    rowsEl.innerHTML = clients.map(c => `
+      <tr>
+        <td class="client-cell">
+          <input class="client-name" value="${escapeAttr(c.name)}" data-id="${c.id}" data-field="name" />
+        </td>
+        <td>${selectHTML(c.id,'logo',c.logo,reqOptions)}</td>
+        <td>${selectHTML(c.id,'infoPagina',c.infoPagina,reqOptions)}</td>
+        <td>${selectHTML(c.id,'listaPrecios',c.listaPrecios,reqOptions)}</td>
+        <td>${selectHTML(c.id,'zipcodes',c.zipcodes,reqOptions)}</td>
+        <td>${selectHTML(c.id,'fotografias',c.fotografias,reqOptions)}</td>
+        <td>${selectHTML(c.id,'pageStatus',c.pageStatus,statusOptions)}</td>
+        <td class="email-cell">
+          <input class="link-input" placeholder="correo@dominio.com" value="${escapeAttr(c.email)}" data-id="${c.id}" data-field="email" />
+        </td>
+        <td class="pw-cell">
+          <div class="pw-wrap">
+            <input class="pw-input" value="${escapeAttr(c.password)}" data-id="${c.id}" data-field="password" />
+            <button class="icon-btn regen-btn" title="Generar nueva contraseña" data-id="${c.id}">&#x21bb;</button>
+          </div>
+        </td>
+        <td class="link-cell">
+          <input class="link-input" placeholder="https://..." value="${escapeAttr(c.link)}" data-id="${c.id}" data-field="link" />
+        </td>
+        <td>
+          <button class="icon-btn del-btn" title="Eliminar cliente" data-id="${c.id}">&#10005;</button>
+        </td>
+      </tr>
+    `).join('');
+
+    rowsEl.querySelectorAll('select.status').forEach(sel=>{
+      sel.addEventListener('change', e=>{
+        const id = e.target.dataset.id, field = e.target.dataset.field;
+        updateClient(id, field, e.target.value);
+        e.target.className = 'status ' + colorClass(e.target.value);
+      });
+    });
+    rowsEl.querySelectorAll('input.client-name, input.pw-input, input.link-input').forEach(inp=>{
+      let t;
+      inp.addEventListener('input', e=>{
+        clearTimeout(t);
+        t = setTimeout(()=>{
+          updateClient(e.target.dataset.id, e.target.dataset.field, e.target.value);
+        }, 500);
+      });
+      inp.addEventListener('blur', e=>{
+        updateClient(e.target.dataset.id, e.target.dataset.field, e.target.value);
+      });
+    });
+    rowsEl.querySelectorAll('.del-btn').forEach(btn=>{
+      btn.addEventListener('click', e=>{
+        const id = e.target.dataset.id;
+        const c = clients.find(x=>x.id===id);
+        if(confirm(`Eliminar a "${c ? c.name : 'este cliente'}" de la lista?`)){
+          clients = clients.filter(x=>x.id!==id);
+          save(); render();
+        }
+      });
+    });
+    rowsEl.querySelectorAll('.regen-btn').forEach(btn=>{
+      btn.addEventListener('click', e=>{
+        const id = e.target.dataset.id;
+        updateClient(id, 'password', genPassword());
+        render();
+      });
+    });
+  }
+
+  function updateClient(id, field, value){
+    const c = clients.find(x=>x.id===id);
+    if(!c) return;
+    c[field] = value;
+    save();
+  }
+
+  function escapeAttr(s){
+    return String(s||'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+  }
+
+  document.getElementById('addBtn').addEventListener('click', ()=>{
+    clients.unshift(newClient());
+    save(); render();
+  });
+
+  document.getElementById('exportBtn').addEventListener('click', ()=>{
+    const headers = ['Cliente','Logo','Info de pagina','Lista de precios','Zipcodes','Fotografias','Pagina status','Correo de login','Contraseña','Link agendador'];
+    const rows = clients.map(c=>[c.name,c.logo,c.infoPagina,c.listaPrecios,c.zipcodes,c.fotografias,c.pageStatus,c.email,c.password,c.link]);
+    const csv = [headers, ...rows].map(r=>r.map(v=>`"${String(v||'').replace(/"/g,'""')}"`).join(',')).join('\n');
+    const blob = new Blob([csv], {type:'text/csv'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = 'clientes-bookingkoala.csv';
+    a.click();
+    URL.revokeObjectURL(url);
+  });
+
+  window.__loadTracker = load;
+})();
+</script>
+</body>
+</html>
